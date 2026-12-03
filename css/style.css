@@ -436,6 +436,11 @@ a.card, a.card-row {
 
 .credits { display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
 
+.festival { display: flex; align-items: center; gap: 20px; padding-bottom: 40px; }
+.festival img { width: 240px; max-width: 45%; height: auto; }
+.festival p { margin: 0; font-size: 15px; line-height: 1.5; }
+.card-festival { margin-top: 4px; }
+
 .synopsis { max-width: 700px; padding-bottom: 48px; }
 
 .synopsis p { font-size: 15px; margin: 0 0 14px; color: rgba(30, 36, 38, 0.9); }

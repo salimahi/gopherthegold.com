@@ -94,6 +94,14 @@
       "assets/this-again/bts/Copy of IMG_7208.jpg",
       "assets/this-again/bts/Copy of IMG_7209.jpg"
     ],
+    "festival": {
+      "award": "Official Selection",
+      "name": "2027 ScorpiusFest Independent Film Festival",
+      "venue": "Dairy Arts Center",
+      "location": "Boulder, Colorado",
+      "dates": "March 5-7, 2027",
+      "laurel": "assets/this-again/laurels/ScorpiusFest_Laurels_OfficialSelection2027_Black.png"
+    },
     "mediaLabel": "trailer",
     "scriptUrl": null
   },

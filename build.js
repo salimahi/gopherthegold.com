@@ -119,13 +119,31 @@ function footer(depth) {
 
 // ---------- homepage ----------
 
+function festivalNote(s) {
+  return s.festival
+    ? `
+  <div class="eyebrow card-festival">${esc(s.festival.award)} · ScorpiusFest 2027</div>`
+    : "";
+}
+
+function festivalBlock(s) {
+  const f = s.festival;
+  if (!f) return "";
+  return `  <div class="festival">
+    <img src="../${esc(f.laurel)}" alt="${esc(f.award)}, ${esc(f.name)}">
+    <p><strong>${esc(f.award)}</strong><br>${esc(f.name)}<br>${esc(f.venue)} · ${esc(f.location)}<br>${esc(f.dates)}</p>
+  </div>
+
+`;
+}
+
 function scriptCard(s) {
   const badge = s.status === 'available now' ? 'Now Showing' : '';
   if (s.imdbUrl) {
     return `<div class="card card--stretched">
   ${thumb(s.poster, 'media placeholder', badge)}
   <div class="card-title">${esc(s.title)}</div>
-  <div class="eyebrow card-status">status: ${esc(s.status)}</div>
+  <div class="eyebrow card-status">status: ${esc(s.status)}</div>${festivalNote(s)}
   <a class="card-link card-link--main" href="scripts/${esc(s.slug)}.html">learn more →</a>
   <a class="card-link card-link--imdb" href="${esc(s.imdbUrl)}" target="_blank" rel="noopener">view on IMDb →</a>
 </div>`;
@@ -133,7 +151,7 @@ function scriptCard(s) {
   return `<a class="card" href="scripts/${esc(s.slug)}.html">
   ${thumb(s.poster, 'media placeholder', badge)}
   <div class="card-title">${esc(s.title)}</div>
-  <div class="eyebrow card-status">status: ${esc(s.status)}</div>
+  <div class="eyebrow card-status">status: ${esc(s.status)}</div>${festivalNote(s)}
   <div class="card-link">learn more →</div>
 </a>`;
 }
@@ -327,7 +345,7 @@ ${header(true)}
     </div>
   </div>
 
-  <div class="synopsis">
+${festivalBlock(s)}  <div class="synopsis">
     <div class="eyebrow" style="margin-bottom:10px">synopsis</div>
     ${s.synopsis.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
   </div>
