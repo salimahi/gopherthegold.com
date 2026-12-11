@@ -45,6 +45,22 @@
     ],
     "mediaLabel": "trailer",
     "fullFilmUrl": "https://www.youtube.com/embed/9tI4yueudLs",
+    "watchOptions": [
+      {
+        "kind": "rent",
+        "name": "RecDeck House Drive-In",
+        "text": "Captcha is playing at the RecDeck House Drive-In and available to rent at any time.",
+        "cta": "rent now",
+        "url": "https://www.recdekdrivein.com/film/s7q67bwwxu"
+      },
+      {
+        "kind": "online",
+        "name": "Watch online",
+        "text": "Stream the full film right here, any time.",
+        "cta": "watch the full film",
+        "url": "#full-film"
+      }
+    ],
     "imdbUrl": "https://www.imdb.com/title/tt49745354/?ref_=ext_shr_lnk",
     "scriptUrl": null
   },

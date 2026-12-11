@@ -304,9 +304,30 @@ function buildScriptPage(s) {
       ? `<div class="media-placeholder"><a class="card-link" href="${esc(s.scriptUrl)}" target="_blank" rel="noopener">read the script →</a></div>`
       : `<div class="media-placeholder"><span class="eyebrow">coming soon</span></div>`;
 
-  const fullFilmBlock = s.fullFilmUrl
+  const watchOptionsBlock = s.watchOptions && s.watchOptions.length
     ? `  <div class="media-block">
-    <div class="eyebrow">watch the full film</div>
+    <div class="eyebrow">where to watch</div>
+    <div class="watch-options">
+      ${s.watchOptions
+        .map((o) => {
+          const external = /^https?:/.test(o.url);
+          return `<a class="watch-option" href="${esc(o.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>
+        <span class="eyebrow">${esc(o.kind)}</span>
+        <span class="watch-option-name">${esc(o.name)}</span>
+        <span class="watch-option-text">${esc(o.text)}</span>
+        <span class="card-link">${esc(o.cta)} ${external ? '↗' : '↓'}</span>
+      </a>`;
+        })
+        .join('\n      ')}
+    </div>
+  </div>
+
+`
+    : '';
+
+  const fullFilmBlock = s.fullFilmUrl
+    ? `${watchOptionsBlock}  <div class="media-block" id="full-film">
+    <div class="eyebrow">${s.watchOptions ? 'watch online' : 'watch the full film'}</div>
     <div class="media-placeholder"><iframe src="${esc(s.fullFilmUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(s.title)} full film"></iframe></div>
   </div>
 

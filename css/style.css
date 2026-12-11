@@ -468,6 +468,28 @@ a.card, a.card-row {
 
 .media-block { padding-bottom: 56px; }
 
+/* where-to-watch choices */
+.watch-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+.watch-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1.5px solid var(--card-border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.watch-option:hover { border-color: var(--orange); background: rgba(236, 218, 190, 0.35); }
+.watch-option-name { font-family: var(--font-display); font-size: 20px; }
+.watch-option-text { font-size: 14px; color: rgba(30, 36, 38, 0.85); flex: 1; }
+
 .media-placeholder {
   border: 1.5px dashed rgba(30, 36, 38, 0.35);
   border-radius: 4px;
